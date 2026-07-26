@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mẹ &amp; Bé Studio — Tạo video review sản phẩm</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍼</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🍼</span>
+      <div>
+        <h1>Mẹ &amp; Bé Studio</h1>
+        <p>Ý tưởng → Kịch bản → Storyboard → Video review + link Shopee</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <select id="project-select" title="Chọn dự án"></select>
+      <button id="btn-new-project" class="btn btn-light" title="Tạo dự án mới">＋ Dự án mới</button>
+      <button id="btn-delete-project" class="btn btn-light" title="Xoá dự án hiện tại">🗑</button>
+      <button id="btn-settings" class="btn btn-light" title="Cài đặt AI">⚙️</button>
+    </div>
+  </header>
+
+  <nav class="steps" id="steps-nav">
+    <button class="step active" data-step="product"><span class="step-num">1</span> Sản phẩm</button>
+    <button class="step" data-step="ideas"><span class="step-num">2</span> Ý tưởng</button>
+    <button class="step" data-step="script"><span class="step-num">3</span> Kịch bản</button>
+    <button class="step" data-step="storyboard"><span class="step-num">4</span> Storyboard</button>
+    <button class="step" data-step="video"><span class="step-num">5</span> Xuất video</button>
+  </nav>
+
+  <main id="main">
+    <!-- BƯỚC 1: SẢN PHẨM -->
+    <section class="panel" id="panel-product">
+      <h2>📦 Thông tin sản phẩm</h2>
+      <p class="hint">Điền càng chi tiết, ý tưởng và kịch bản sinh ra càng hay. Dán link affiliate Shopee của bạn để tự động chèn vào caption.</p>
+      <div class="grid-2">
+        <label>Tên sản phẩm *
+          <input id="p-name" placeholder="VD: Máy hâm sữa Fatz Baby FB3011SL" />
+        </label>
+        <label>Ngành hàng
+          <select id="p-category">
+            <option value="sua-bim">Sữa &amp; Bỉm tã</option>
+            <option value="an-dam">Ăn dặm &amp; Dinh dưỡng</option>
+            <option value="do-dung">Đồ dùng cho bé (bình sữa, máy hâm, ghế ăn...)</option>
+            <option value="do-choi">Đồ chơi &amp; Giáo dục sớm</option>
+            <option value="cham-soc-be">Chăm sóc bé (tắm gội, kem chống hăm...)</option>
+            <option value="me-bau">Mẹ bầu &amp; Sau sinh</option>
+            <option value="thoi-trang">Thời trang mẹ &amp; bé</option>
+            <option value="khac">Khác</option>
+          </select>
+        </label>
+        <label>Giá bán (đ)
+          <input id="p-price" placeholder="VD: 399.000đ (giảm còn 289.000đ)" />
+        </label>
+        <label>Link affiliate Shopee *
+          <input id="p-link" placeholder="https://s.shopee.vn/..." />
+        </label>
+      </div>
+      <label>Điểm nổi bật / công dụng (mỗi dòng 1 ý)
+        <textarea id="p-features" rows="5" placeholder="VD:&#10;Hâm sữa nhanh 3-5 phút, giữ ấm 24/7&#10;Có chế độ tiệt trùng bình sữa&#10;Điều chỉnh nhiệt chính xác, an toàn cho sữa mẹ"></textarea>
+      </label>
+      <div class="grid-2">
+        <label>Khách hàng mục tiêu
+          <input id="p-audience" placeholder="VD: Mẹ bỉm có con 0-12 tháng, bận rộn, hay hút sữa trữ đông" />
+        </label>
+        <label>Nỗi đau / vấn đề sản phẩm giải quyết
+          <input id="p-pain" placeholder="VD: Nửa đêm con đói, hâm sữa thủ công lâu, sợ sữa quá nóng mất chất" />
+        </label>
+      </div>
+      <div class="images-block">
+        <h3>Ảnh sản phẩm (dùng để dựng video)</h3>
+        <p class="hint">Tải lên 3–8 ảnh: ảnh sản phẩm, ảnh cận chi tiết, ảnh sử dụng thực tế... Ảnh sẽ được nén tự động.</p>
+        <input type="file" id="p-images" accept="image/*" multiple hidden />
+        <div class="image-list" id="image-list">
+          <button class="image-add" id="btn-add-images">＋<br/>Thêm ảnh</button>
+        </div>
+      </div>
+      <div class="panel-actions">
+        <button class="btn btn-primary" id="btn-save-product">Lưu &amp; sang bước Ý tưởng →</button>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: Ý TƯỞNG -->
+    <section class="panel hidden" id="panel-ideas">
+      <h2>💡 Ý tưởng video</h2>
+      <p class="hint">Chọn 1 ý tưởng để phát triển thành kịch bản. Có thể sinh lại nhiều lần để có thêm lựa chọn.</p>
+      <div class="panel-actions start">
+        <button class="btn btn-primary" id="btn-gen-ideas">✨ Sinh ý tưởng</button>
+        <span class="ai-status" id="ideas-status"></span>
+      </div>
+      <div class="idea-list" id="idea-list"></div>
+    </section>
+
+    <!-- BƯỚC 3: KỊCH BẢN -->
+    <section class="panel hidden" id="panel-script">
+      <h2>📝 Kịch bản chi tiết</h2>
+      <p class="hint">Kịch bản chia theo phân cảnh: lời thoại (voiceover), chữ hiện trên màn hình và gợi ý quay/dựng. Bạn chỉnh sửa trực tiếp được.</p>
+      <div class="panel-actions start">
+        <button class="btn btn-primary" id="btn-gen-script">✨ Viết kịch bản từ ý tưởng đã chọn</button>
+        <button class="btn btn-light" id="btn-add-section">＋ Thêm phân cảnh</button>
+        <span class="ai-status" id="script-status"></span>
+      </div>
+      <div id="script-sections"></div>
+      <div class="caption-block">
+        <h3>Caption đăng Facebook (kèm link Shopee)</h3>
+        <textarea id="fb-caption" rows="8" placeholder="Caption sẽ được sinh cùng kịch bản..."></textarea>
+        <button class="btn btn-light" id="btn-copy-caption">📋 Copy caption</button>
+      </div>
+      <div class="panel-actions">
+        <button class="btn btn-primary" id="btn-to-storyboard">Tạo storyboard từ kịch bản →</button>
+      </div>
+    </section>
+
+    <!-- BƯỚC 4: STORYBOARD -->
+    <section class="panel hidden" id="panel-storyboard">
+      <h2>🎬 Storyboard</h2>
+      <p class="hint">Mỗi thẻ là 1 cảnh trong video. Chọn ảnh, chỉnh chữ, thời lượng và hiệu ứng chuyển động cho từng cảnh.</p>
+      <div class="panel-actions start">
+        <button class="btn btn-light" id="btn-add-scene">＋ Thêm cảnh</button>
+      </div>
+      <div class="scene-list" id="scene-list"></div>
+      <div class="panel-actions">
+        <button class="btn btn-primary" id="btn-to-video">Sang bước Xuất video →</button>
+      </div>
+    </section>
+
+    <!-- BƯỚC 5: VIDEO -->
+    <section class="panel hidden" id="panel-video">
+      <h2>🎞 Xem trước &amp; Xuất video</h2>
+      <div class="video-layout">
+        <div class="video-preview">
+          <canvas id="video-canvas" width="1080" height="1920"></canvas>
+          <div class="video-controls">
+            <button class="btn btn-primary" id="btn-preview">▶ Xem trước</button>
+            <button class="btn btn-light" id="btn-stop-preview">⏹ Dừng</button>
+          </div>
+        </div>
+        <div class="video-options">
+          <h3>Tuỳ chọn</h3>
+          <label>Nhạc nền (mp3/m4a — tuỳ chọn)
+            <input type="file" id="bg-music" accept="audio/*" />
+            <span class="hint" id="music-name">Chưa chọn nhạc</span>
+          </label>
+          <label>Âm lượng nhạc nền
+            <input type="range" id="music-volume" min="0" max="100" value="60" />
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="show-captions" checked /> Hiện phụ đề (lời thoại) trong video
+          </label>
+          <h3>Xuất</h3>
+          <button class="btn btn-primary" id="btn-export">🎬 Xuất video (9:16)</button>
+          <div class="export-progress hidden" id="export-progress">
+            <div class="bar"><div class="bar-fill" id="export-bar"></div></div>
+            <span id="export-label">Đang xuất...</span>
+          </div>
+          <p class="hint">Video xuất dạng WebM/MP4 tuỳ trình duyệt. Nếu cần MP4 để đăng Facebook, kéo file vào CapCut và xuất lại là xong.</p>
+          <h3>Kèm theo</h3>
+          <button class="btn btn-light" id="btn-export-voiceover">⬇ Tải lời thoại (.txt) để thu âm / đổ TTS</button>
+          <button class="btn btn-light" id="btn-copy-caption-2">📋 Copy caption Facebook</button>
+          <button class="btn btn-light" id="btn-tts-preview">🔊 Nghe thử lời thoại (giọng máy)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL CÀI ĐẶT -->
+  <div class="modal hidden" id="settings-modal">
+    <div class="modal-box">
+      <h2>⚙️ Cài đặt AI</h2>
+      <p class="hint">Nhập API key của Anthropic (Claude) để sinh nội dung bằng AI. Không có key, app vẫn hoạt động với thư viện mẫu có sẵn. Key chỉ lưu trên trình duyệt của bạn.</p>
+      <label>Anthropic API key
+        <input id="api-key" type="password" placeholder="sk-ant-..." autocomplete="off" />
+      </label>
+      <label>Model
+        <select id="api-model">
+          <option value="claude-opus-5">Claude Opus 5 (khuyên dùng)</option>
+          <option value="claude-sonnet-5">Claude Sonnet 5 (nhanh, rẻ hơn)</option>
+          <option value="claude-haiku-4-5">Claude Haiku 4.5 (rẻ nhất)</option>
+        </select>
+      </label>
+      <div class="panel-actions">
+        <button class="btn btn-light" id="btn-close-settings">Đóng</button>
+        <button class="btn btn-primary" id="btn-save-settings">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
