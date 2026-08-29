@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f05a7e" />
+  <title>Đậu Đậu Family — Sản phẩm mình đề xuất</title>
+  <style>
+    :root{--pink:#ed557b;--pink2:#ff8ca5;--ink:#2b2023;--muted:#76696d;--line:#f0dfe3;--soft:#fff6f8;--card:#fff;--shadow:0 10px 30px rgba(70,35,45,.08)}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f7f3f2;color:var(--ink)}
+    a{text-decoration:none;color:inherit}.page{max-width:1100px;margin:24px auto;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 16px 50px rgba(50,25,30,.08)}
+    header{padding:34px 28px 24px;text-align:center;background:linear-gradient(180deg,#fff,#fff9fa)}
+    .avatar{width:88px;height:88px;border-radius:50%;margin:auto;display:grid;place-items:center;background:linear-gradient(135deg,#ffd5df,#fff0f4);font-size:48px;border:5px solid #fff;box-shadow:0 6px 20px rgba(237,85,123,.18)}
+    h1{margin:14px 0 5px;font-size:clamp(28px,5vw,48px);letter-spacing:-1.5px;color:var(--pink)}
+    .tagline{margin:0;color:#4b3c40;font-size:16px}.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:900px;margin:28px auto 0}.benefit{padding:12px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:700}.benefit span{display:block;font-size:25px;margin-bottom:5px}
+    .section-title{padding:26px 28px;text-align:center;background:linear-gradient(90deg,#fff5f7,#fff,#fff5f7)}.section-title h2{margin:0;font-size:28px}.section-title p{margin:7px 0 0;color:var(--muted)}
+    .filters{display:flex;gap:10px;overflow:auto;padding:18px 24px 4px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filter{border:1px solid var(--line);background:#fff;padding:11px 17px;border-radius:999px;white-space:nowrap;font-weight:700;cursor:pointer;color:#514448}.filter.active{background:var(--pink);color:#fff;border-color:var(--pink)}
+    main{padding:18px 24px 34px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{border:1px solid #eee0e3;border-radius:20px;overflow:hidden;background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column}.product-image{aspect-ratio:1/1;background:linear-gradient(135deg,#f7f0ec,#fff8f8);display:grid;place-items:center;font-size:76px}.body{padding:17px}.name{font-size:19px;font-weight:800;line-height:1.25;margin:0 0 8px}.desc{color:var(--muted);font-size:14px;line-height:1.5;min-height:42px;margin:0 0 12px}.price{font-size:19px;font-weight:900;color:var(--pink);margin-bottom:13px}.btn{display:block;text-align:center;background:var(--pink);color:#fff;border-radius:11px;padding:12px 14px;font-weight:800;transition:.2s}.btn:hover{background:#d94468;transform:translateY(-1px)}
+    footer{margin:0 24px 24px;padding:20px;border-radius:18px;background:var(--soft);text-align:center}.footer-title{font-weight:800;font-size:17px}.footer-text{color:var(--muted);margin:6px 0 0;font-size:14px}
+    .empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)}
+    @media(max-width:800px){.page{margin:0;border-radius:0}.benefits{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){header{padding:28px 16px 20px}.benefits{gap:8px}.benefit{font-size:12px}.section-title{padding:22px 16px}.section-title h2{font-size:23px}main{padding:14px 12px 28px}.grid{grid-template-columns:1fr 1fr;gap:11px}.body{padding:12px}.name{font-size:16px}.desc{font-size:12px;min-height:54px}.price{font-size:16px}.btn{font-size:12px;padding:10px 7px}.product-image{font-size:58px}footer{margin:0 12px 16px}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="avatar">👶🏻</div>
+      <h1>ĐẬU ĐẬU FAMILY</h1>
+      <p class="tagline">Chia sẻ thật tâm · Mẹ bỉm chọn lọc 💗</p>
+      <div class="benefits">
+        <div class="benefit"><span>🛡️</span>Sản phẩm chính hãng</div>
+        <div class="benefit"><span>⭐</span>Mình đã dùng & thấy tốt</div>
+        <div class="benefit"><span>🛍️</span>Giá tốt & cập nhật deal</div>
+        <div class="benefit"><span>💗</span>Mẹ bỉm chọn lọc cho bé yêu</div>
+      </div>
+    </header>
+
+    <section class="section-title">
+      <h2>🎁 SẢN PHẨM MÌNH ĐỀ XUẤT</h2>
+      <p>Những sản phẩm mình đang dùng và giới thiệu cho mẹ bỉm</p>
+    </section>
+
+    <div class="filters" id="filters"></div>
+    <main><div class="grid" id="products"></div></main>
+
+    <footer>
+      <div class="footer-title">💗 Cảm ơn mẹ đã ủng hộ Đậu Đậu Family!</div>
+      <p class="footer-text">Mỗi đơn hàng qua link của mình là một động lực để mình chia sẻ thêm nhiều điều hữu ích.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Chỉ cần sửa danh sách này để thêm/sửa sản phẩm.
+    // Sau này có thể tách thành products.json hoặc kết nối CMS/API.
+    const products = [
+      {name:'Colosbaby Lactoferrin số 1+',category:'Sữa & Dinh dưỡng',emoji:'🥛',desc:'Sản phẩm mẫu — thay bằng thông tin thực tế của bạn.',price:'455.000đ',link:'#'},
+      {name:'Bình sữa Kamidi Silicone',category:'Đồ dùng',emoji:'🍼',desc:'Sản phẩm mẫu — thay bằng thông tin thực tế của bạn.',price:'265.000đ',link:'#'},
+      {name:'Máy xay nấu ăn dặm Bear',category:'Ăn dặm',emoji:'🍲',desc:'Sản phẩm mẫu — thay bằng thông tin thực tế của bạn.',price:'990.000đ',link:'#'},
+      {name:'Khay ăn dặm Silicone chống trượt',category:'Ăn dặm',emoji:'🍽️',desc:'Sản phẩm mẫu — thay bằng thông tin thực tế của bạn.',price:'145.000đ',link:'#'},
+      {name:'Sữa tắm gội Pigeon 2in1',category:'Chăm sóc bé',emoji:'🧴',desc:'Sản phẩm mẫu — thay bằng thông tin thực tế của bạn.',price:'195.000đ',link:'#'},
+      {name:'Tã dán Moony Natural',category:'Chăm sóc bé',emoji:'👶🏻',desc:'Sản phẩm mẫu — thay bằng thông tin thực tế của bạn.',price:'350.000đ',link:'#'}
+    ];
+    const categories=['Tất cả',...new Set(products.map(p=>p.category))];
+    let selected='Tất cả';
+    const filterEl=document.getElementById('filters');
+    const productEl=document.getElementById('products');
+    function renderFilters(){filterEl.innerHTML=categories.map(c=>`<button class="filter ${c===selected?'active':''}" data-cat="${c}">${c}</button>`).join('');filterEl.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{selected=b.dataset.cat;renderFilters();renderProducts()})}
+    function renderProducts(){const list=selected==='Tất cả'?products:products.filter(p=>p.category===selected);productEl.innerHTML=list.length?list.map(p=>`<article class="card"><div class="product-image" aria-label="${p.name}">${p.emoji}</div><div class="body"><h3 class="name">${p.name}</h3><p class="desc">${p.desc}</p><div class="price">${p.price}</div><a class="btn" href="${p.link}" target="_blank" rel="noopener noreferrer">🛒 XEM SẢN PHẨM</a></div></article>`).join(''):'<div class="empty">Chưa có sản phẩm trong danh mục này.</div>'}
+    renderFilters();renderProducts();
+  </script>
+</body>
+</html>
